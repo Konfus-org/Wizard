@@ -1,0 +1,38 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:shell="using:Wizard.Shell"
+    x:Class="Wizard.Shell.MainWindow"
+    x:DataType="shell:MainWindowState"
+    Title="Wizard"
+    Width="1440"
+    Height="900"
+    WindowStartupLocation="CenterScreen"
+>
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="E_xit" Click="OnExit" />
+            </MenuItem>
+            <MenuItem Header="_Engine">
+                <MenuItem Header="_Start" Command="{Binding Engine.StartCommand}" />
+                <MenuItem Header="S_top" Command="{Binding Engine.StopCommand}" />
+            </MenuItem>
+        </Menu>
+
+        <Border DockPanel.Dock="Bottom" Classes="status">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Left" Text="{Binding Engine.Status.Message}" />
+                <TextBlock
+                    Margin="24,0,0,0"
+                    Foreground="Gray"
+                    Text="{Binding Engine.LastLogLine}"
+                    TextTrimming="CharacterEllipsis"
+                />
+            </DockPanel>
+        </Border>
+
+        <!-- The work area. The panels go here. -->
+        <Panel Background="#1E1E1E" />
+    </DockPanel>
+</Window>

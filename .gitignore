@@ -1,0 +1,27 @@
+# Build output (Directory.Build.props sends everything here)
+Build/
+
+# Per-project build output (kept as a fallback in case a project ever
+# opts out of Directory.Build.props)
+[Bb]in/
+[Oo]bj/
+
+# Written at runtime; kept out in case a tool writes them under the repository
+logs/
+Logs/
+
+# Crash reports
+*.crash
+
+# Dot folders are tools' own state (.vs, .vscode, .idea, ...): none is source.
+# Dot files (.gitignore, .editorconfig, .gitattributes) are not folders, so they stay tracked.
+# Source after all: CI workflows (.github), dotnet tools (.config/dotnet-tools.json), the git hooks that check
+# each commit's subject (.githooks).
+.*/
+!.config/
+!.github/
+!.githooks/
+
+# IDE
+*.user
+*.suo

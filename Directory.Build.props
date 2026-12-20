@@ -1,0 +1,44 @@
+<Project>
+  <!-- Every Wizard .NET project. Wizard is an application of its own and references no engine code, but its build is
+       as strict as Magic's: every compiler, analyzer, MSBuild and NuGet warning is an error, but code in flight's: an
+       unused member, value, parameter, field or class, and unreachable code, stay warnings. The analyzer rules are in
+       .editorconfig. -->
+  <PropertyGroup>
+    <Configurations>Debug;Optimize;Release</Configurations>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Features>strict</Features>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <MSBuildTreatWarningsAsErrors>true</MSBuildTreatWarningsAsErrors>
+    <!-- On the compiler's list and on MSBuild's, which promotes the compiler's warnings too. -->
+    <WarningsNotAsErrors>IDE0051;IDE0052;IDE0059;IDE0060;IDE0035;CA1812;CA1823;CS0168;CS0219;CS8321;CS0162</WarningsNotAsErrors>
+    <MSBuildWarningsNotAsErrors>IDE0051;IDE0052;IDE0059;IDE0060;IDE0035;CA1812;CA1823;CS0168;CS0219;CS8321;CS0162</MSBuildWarningsNotAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <AnalysisMode>All</AnalysisMode>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Also what lets the build report unused usings (IDE0005). -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- A package with a high or critical vulnerability, direct or transitive, fails the restore. -->
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>high</NuGetAuditLevel>
+    <!-- CSharpier decides layout (.editorconfig's [*] block): the editor's extension formats a file on save, and a local
+         build formats what is left. -->
+    <CSharpier_Check>false</CSharpier_Check>
+    <CSharpier_LogLevel>Warning</CSharpier_LogLevel>
+
+    <!-- Everything Wizard builds goes under the ignored Build/ folder. -->
+    <ArtifactsPath>$(MSBuildThisFileDirectory)Build</ArtifactsPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <!-- Integer overflow throws while developing instead of wrapping silently; wrap on purpose with unchecked. -->
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+
+  <!-- Debug, but compiled with optimizations, as Magic's Optimize is: closer to Release speed, still debuggable. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Optimize'">
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+</Project>

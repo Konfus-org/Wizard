@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The contract between Wizard and an engine: the message names, the message types and the version. It has no
+       dependencies, so a C# engine can reference it. An engine in another language follows docs/protocol/v1.md.
+       TargetFramework, Nullable and ImplicitUsings come from Directory.Build.props. -->
+  <PropertyGroup>
+    <RootNamespace>Wizard.Protocol</RootNamespace>
+  </PropertyGroup>
+</Project>

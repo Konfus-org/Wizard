@@ -1,0 +1,6 @@
+{
+  // The reference engine, built in Debug. The paths are relative to this file.
+  "name": "Reference Engine",
+  "executable": "dotnet",
+  "arguments": ["../../Build/bin/ReferenceEngine/debug/ReferenceEngine.dll"]
+}

@@ -1,0 +1,14 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Optimize" />
+    <BuildType Name="Release" />
+  </Configurations>
+  <Project Path="src/Editor/Wizard.Editor.csproj" DefaultStartup="true" />
+  <Project Path="src/Conformance/Wizard.Conformance.csproj" />
+  <Project Path="src/Engines/Wizard.Engines.csproj" />
+  <Project Path="src/Protocol/Wizard.Protocol.csproj" />
+  <Folder Name="/samples/">
+    <Project Path="samples/ReferenceEngine/ReferenceEngine.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Starts an engine as a child process and talks to it with the protocol in docs/protocol/v1.md. It knows no UI and
+       no engine. TargetFramework, Nullable and ImplicitUsings come from Directory.Build.props. -->
+  <PropertyGroup>
+    <RootNamespace>Wizard.Engines</RootNamespace>
+    <!-- The source-generated P/Invoke code of the Windows job object needs it. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Protocol/Wizard.Protocol.csproj" />
+  </ItemGroup>
+</Project>

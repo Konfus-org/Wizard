@@ -1,0 +1,26 @@
+<Project>
+  <!-- Wizard's NuGet versions, in one place; a project names the package only. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="Avalonia" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageVersion Include="R3" Version="1.3.1" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+  </ItemGroup>
+
+  <!-- Analyzers every project runs, the same versions as Magic's; their rules are configured in .editorconfig.
+       CSharpier's package formats a file on a local build (Directory.Build.props); its version is the one
+       .config/dotnet-tools.json pins. ReferenceTrimmer makes the build refuse a project or package reference nothing
+       compiled uses. -->
+  <ItemGroup>
+    <GlobalPackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.12.1" />
+    <GlobalPackageReference Include="CSharpier.MSBuild" Version="1.3.0" />
+    <GlobalPackageReference Include="ReferenceTrimmer" Version="3.5.13" />
+  </ItemGroup>
+</Project>

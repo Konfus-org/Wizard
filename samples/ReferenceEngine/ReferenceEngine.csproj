@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The reference engine: it follows docs/protocol/v1.md, and draws a test picture. Use it to try the editor without
+       a real engine, and as an example for a new engine. TargetFramework, Nullable and ImplicitUsings come from
+       Directory.Build.props. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Wizard.Samples.ReferenceEngine</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Protocol/Wizard.Protocol.csproj" />
+  </ItemGroup>
+</Project>

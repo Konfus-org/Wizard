@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Checks that an engine follows the protocol: wizard-conformance <engine.json>. TargetFramework, Nullable and
+       ImplicitUsings come from Directory.Build.props. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Wizard.Conformance</RootNamespace>
+    <AssemblyName>wizard-conformance</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Engines/Wizard.Engines.csproj" />
+    <ProjectReference Include="../Protocol/Wizard.Protocol.csproj" />
+  </ItemGroup>
+</Project>
